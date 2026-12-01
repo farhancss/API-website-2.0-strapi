@@ -11,7 +11,7 @@
     "subHeading": {
       "type": "blocks"
     },
-    "Description": {
+    "description": {
       "type": "blocks"
     },
     "DGEImage": {
