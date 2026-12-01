@@ -4498,6 +4498,7 @@ export interface LayoutSectionHeading extends Struct.ComponentSchema {
     displayName: 'DGE Section';
   };
   attributes: {
+    Description: Schema.Attribute.Blocks;
     DGEImage: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     heading: Schema.Attribute.Blocks;
     items: Schema.Attribute.Component<'blocks.text', true>;
