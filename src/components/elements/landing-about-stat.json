@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_elements_landing_about_stats",
+  "info": {
+    "displayName": "Landing About Stat",
+    "description": "One stat card on the custom-software about section."
+  },
+  "options": {},
+  "attributes": {
+    "value": {
+      "type": "decimal",
+      "required": true
+    },
+    "suffix": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "icon": {
+      "type": "enumeration",
+      "enum": ["smile", "rocket", "calendar", "star"],
+      "default": "smile",
+      "required": true
+    },
+    "decimals": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2
+    }
+  }
+}
