@@ -949,7 +949,9 @@ export interface ApiLandingPageEntryLandingPageEntry
     draftAndPublish: true;
   };
   attributes: {
-    blocks: Schema.Attribute.DynamicZone<['layout.landing-hero-section']>;
+    blocks: Schema.Attribute.DynamicZone<
+      ['layout.landing-hero-section', 'layout.landing-solutions-section']
+    >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

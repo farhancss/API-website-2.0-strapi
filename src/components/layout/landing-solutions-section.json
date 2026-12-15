@@ -1,0 +1,49 @@
+{
+  "collectionName": "components_layout_landing_solutions_sections",
+  "info": {
+    "displayName": "Landing Solutions Section",
+    "description": "Sticky solutions tabs: eyebrow, heading, consultation CTA, and a panel for each solution with description, illustration, and included chips."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "blocks"
+    },
+    "heading": {
+      "type": "blocks"
+    },
+    "accentText": {
+      "type": "string",
+      "description": "Phrase inside the heading to render in blue, e.g. your growth."
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.link-basic"
+    },
+    "includedHeading": {
+      "type": "blocks"
+    },
+    "solutions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.landing-solution-item"
+    },
+    "paddingTop": {
+      "type": "integer",
+      "min": 0
+    },
+    "paddingBottom": {
+      "type": "integer",
+      "min": 0
+    },
+    "marginTop": {
+      "type": "integer",
+      "min": 0
+    },
+    "marginBottom": {
+      "type": "integer",
+      "min": 0
+    }
+  }
+}

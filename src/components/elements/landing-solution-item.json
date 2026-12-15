@@ -1,0 +1,39 @@
+{
+  "collectionName": "components_elements_landing_solution_items",
+  "info": {
+    "displayName": "Landing Solution Item",
+    "description": "One solutions tab: icon, title, subtitle, description, illustration, chips, and a discuss link."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "blocks"
+    },
+    "subtitle": {
+      "type": "blocks"
+    },
+    "description": {
+      "type": "blocks"
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "illustration": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "chips": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.tag"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.link-basic"
+    }
+  }
+}
