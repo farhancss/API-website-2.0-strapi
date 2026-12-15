@@ -1,0 +1,49 @@
+{
+  "kind": "collectionType",
+  "collectionName": "landing_page_entries",
+  "info": {
+    "singularName": "landing-page-entry",
+    "pluralName": "landing-pages",
+    "displayName": "Landing Pages",
+    "description": "Pages that render their own header and footer instead of the global ones, with a block-rendered body."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title"
+    },
+    "topNav": {
+      "type": "component",
+      "component": "layout.top-nav",
+      "repeatable": false
+    },
+    "footer": {
+      "type": "component",
+      "component": "layout.landing-footer",
+      "repeatable": false
+    },
+    "blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "layout.landing-hero-section"
+      ]
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    },
+    "externalScripts": {
+      "type": "component",
+      "component": "shared.external-script",
+      "repeatable": true
+    }
+  }
+}

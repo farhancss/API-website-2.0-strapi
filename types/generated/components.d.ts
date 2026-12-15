@@ -587,6 +587,34 @@ export interface ElementsProvenResultsSlide extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsRatingBadge extends Struct.ComponentSchema {
+  collectionName: 'components_elements_rating_badges';
+  info: {
+    description: 'Review-platform rating pill: logo, score, star count and a link to the profile.';
+    displayName: 'Rating Badge';
+  };
+  attributes: {
+    logo: Schema.Attribute.Media<'images'>;
+    platform: Schema.Attribute.String;
+    rating: Schema.Attribute.Decimal &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 5;
+          min: 0;
+        },
+        number
+      >;
+    reviewCount: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    url: Schema.Attribute.String;
+  };
+}
+
 export interface ElementsSectionNavLink extends Struct.ComponentSchema {
   collectionName: 'components_elements_section_nav_links';
   info: {
@@ -3587,6 +3615,87 @@ export interface LayoutJobOpeningsSection extends Struct.ComponentSchema {
   };
 }
 
+export interface LayoutLandingFooter extends Struct.ComponentSchema {
+  collectionName: 'components_layout_landing_footers';
+  info: {
+    description: 'Footer for landing pages: heading, phone and email, consultation CTA, logo, social links, copyright, and legal links.';
+    displayName: 'Landing Footer';
+  };
+  attributes: {
+    copyrightText: Schema.Attribute.String;
+    cta: Schema.Attribute.Component<'elements.link-basic', false>;
+    ctaNote: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'30 minutes with a senior strategist. No sales script, no obligation.'>;
+    dividerText: Schema.Attribute.String & Schema.Attribute.DefaultTo<'OR'>;
+    dmcaBadge: Schema.Attribute.Media<'images'>;
+    email: Schema.Attribute.Email;
+    emailLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Email us at'>;
+    heading: Schema.Attribute.Blocks;
+    legalLinks: Schema.Attribute.Component<'elements.link-basic', true>;
+    logoImage: Schema.Attribute.Media<'images'>;
+    phone: Schema.Attribute.String;
+    phoneLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Give us a call'>;
+    socialHeading: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Follow us on:'>;
+    socialLinks: Schema.Attribute.Component<'layout.footer-social-link', true>;
+  };
+}
+
+export interface LayoutLandingHeroSection extends Struct.ComponentSchema {
+  collectionName: 'components_layout_landing_hero_sections';
+  info: {
+    description: 'Landing hero: kicker, rating badges, email capture form, rotating work images, oversized title with award badges, and a client logo marquee.';
+    displayName: 'Landing Hero Section';
+  };
+  attributes: {
+    awardBadges: Schema.Attribute.Media<'images', true>;
+    clientLogos: Schema.Attribute.Media<'images', true>;
+    clientsHeading: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Trusted by growing companies and established brands'>;
+    cta: Schema.Attribute.Component<'elements.link-basic', false>;
+    ctaLabelMobile: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Book a call'>;
+    emailPlaceholder: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Enter your work email'>;
+    kicker: Schema.Attribute.Blocks;
+    marginBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    marginTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    microcopy: Schema.Attribute.Text;
+    paddingBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    ratings: Schema.Attribute.Component<'elements.rating-badge', true>;
+    rotatingImages: Schema.Attribute.Media<'images', true>;
+    tagline: Schema.Attribute.Blocks;
+    title: Schema.Attribute.Blocks;
+  };
+}
+
 export interface LayoutLeadersBoard extends Struct.ComponentSchema {
   collectionName: 'components_layout_leaders_boards';
   info: {
@@ -4956,7 +5065,7 @@ export interface LayoutTechnologiesWeUseSection extends Struct.ComponentSchema {
 export interface LayoutTopNav extends Struct.ComponentSchema {
   collectionName: 'components_layout_top_navs';
   info: {
-    description: 'Site header with logo, navigation items (including mega menus), and primary CTA.';
+    description: 'Site header with logo, navigation items (including mega menus), an optional phone line, and primary CTA.';
     displayName: 'Top Nav';
   };
   attributes: {
@@ -4965,6 +5074,9 @@ export interface LayoutTopNav extends Struct.ComponentSchema {
     logoImage: Schema.Attribute.Media<'images'>;
     logoText: Schema.Attribute.String;
     navItems: Schema.Attribute.Component<'layout.nav-item', true>;
+    phone: Schema.Attribute.String;
+    phoneLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Have questions?'>;
   };
 }
 
@@ -5874,6 +5986,7 @@ declare module '@strapi/strapi' {
       'elements.price-card': ElementsPriceCard;
       'elements.proven-results-accordion-item': ElementsProvenResultsAccordionItem;
       'elements.proven-results-slide': ElementsProvenResultsSlide;
+      'elements.rating-badge': ElementsRatingBadge;
       'elements.section-nav-link': ElementsSectionNavLink;
       'elements.software-capability-item': ElementsSoftwareCapabilityItem;
       'elements.software-outcome-item': ElementsSoftwareOutcomeItem;
@@ -5960,6 +6073,8 @@ declare module '@strapi/strapi' {
       'layout.industry-expertise-section': LayoutIndustryExpertiseSection;
       'layout.industry-item': LayoutIndustryItem;
       'layout.job-openings-section': LayoutJobOpeningsSection;
+      'layout.landing-footer': LayoutLandingFooter;
+      'layout.landing-hero-section': LayoutLandingHeroSection;
       'layout.leaders-board': LayoutLeadersBoard;
       'layout.legal-document': LayoutLegalDocument;
       'layout.marketing-results-section': LayoutMarketingResultsSection;

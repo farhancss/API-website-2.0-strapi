@@ -1,0 +1,67 @@
+{
+  "collectionName": "components_layout_landing_footers",
+  "info": {
+    "displayName": "Landing Footer",
+    "description": "Footer for landing pages: heading, phone and email, consultation CTA, logo, social links, copyright, and legal links."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "blocks"
+    },
+    "phoneLabel": {
+      "type": "string",
+      "default": "Give us a call"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "emailLabel": {
+      "type": "string",
+      "default": "Email us at"
+    },
+    "email": {
+      "type": "email"
+    },
+    "dividerText": {
+      "type": "string",
+      "default": "OR"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.link-basic"
+    },
+    "ctaNote": {
+      "type": "string",
+      "default": "30 minutes with a senior strategist. No sales script, no obligation."
+    },
+    "logoImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "socialHeading": {
+      "type": "string",
+      "default": "Follow us on:"
+    },
+    "socialLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "layout.footer-social-link"
+    },
+    "copyrightText": {
+      "type": "string"
+    },
+    "dmcaBadge": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "legalLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.link-basic"
+    }
+  }
+}

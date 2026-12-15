@@ -936,12 +936,48 @@ export interface ApiIndustryIndustry extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiLandingPageEntryLandingPageEntry
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'landing_page_entries';
+  info: {
+    description: 'Pages that render their own header and footer instead of the global ones, with a block-rendered body.';
+    displayName: 'Landing Pages';
+    pluralName: 'landing-pages';
+    singularName: 'landing-page-entry';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    blocks: Schema.Attribute.DynamicZone<['layout.landing-hero-section']>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    externalScripts: Schema.Attribute.Component<'shared.external-script', true>;
+    footer: Schema.Attribute.Component<'layout.landing-footer', false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::landing-page-entry.landing-page-entry'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    slug: Schema.Attribute.UID<'title'>;
+    title: Schema.Attribute.String;
+    topNav: Schema.Attribute.Component<'layout.top-nav', false>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiLandingPageLandingPage extends Struct.SingleTypeSchema {
   collectionName: 'landing_pages';
   info: {
     description: '';
     displayName: 'Landing Page';
-    pluralName: 'landing-pages';
+    pluralName: 'landing-page-single';
     singularName: 'landing-page';
   };
   options: {
@@ -1902,6 +1938,7 @@ declare module '@strapi/strapi' {
       'api::goodfirms-widget.goodfirms-widget': ApiGoodfirmsWidgetGoodfirmsWidget;
       'api::hub-spot-form.hub-spot-form': ApiHubSpotFormHubSpotForm;
       'api::industry.industry': ApiIndustryIndustry;
+      'api::landing-page-entry.landing-page-entry': ApiLandingPageEntryLandingPageEntry;
       'api::landing-page.landing-page': ApiLandingPageLandingPage;
       'api::page.page': ApiPagePage;
       'api::portfolio-shared.portfolio-shared': ApiPortfolioSharedPortfolioShared;
