@@ -481,6 +481,23 @@ export interface ElementsIndustryShowcaseItem extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsLandingSolutionItem extends Struct.ComponentSchema {
+  collectionName: 'components_elements_landing_solution_items';
+  info: {
+    description: 'One solutions tab: icon, title, subtitle, description, illustration, chips, and a discuss link.';
+    displayName: 'Landing Solution Item';
+  };
+  attributes: {
+    chips: Schema.Attribute.Component<'shared.tag', true>;
+    cta: Schema.Attribute.Component<'elements.link-basic', false>;
+    description: Schema.Attribute.Blocks;
+    icon: Schema.Attribute.Media<'images'>;
+    illustration: Schema.Attribute.Media<'images'>;
+    subtitle: Schema.Attribute.Blocks;
+    title: Schema.Attribute.Blocks;
+  };
+}
+
 export interface ElementsLink extends Struct.ComponentSchema {
   collectionName: 'components_elements_links';
   info: {
@@ -3703,6 +3720,53 @@ export interface LayoutLandingHeroSection extends Struct.ComponentSchema {
   };
 }
 
+export interface LayoutLandingSolutionsSection extends Struct.ComponentSchema {
+  collectionName: 'components_layout_landing_solutions_sections';
+  info: {
+    description: 'Sticky solutions tabs: eyebrow, heading, consultation CTA, and a panel for each solution with description, illustration, and included chips.';
+    displayName: 'Landing Solutions Section';
+  };
+  attributes: {
+    accentText: Schema.Attribute.String;
+    cta: Schema.Attribute.Component<'elements.link-basic', false>;
+    eyebrow: Schema.Attribute.Blocks;
+    heading: Schema.Attribute.Blocks;
+    includedHeading: Schema.Attribute.Blocks;
+    marginBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    marginTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    solutions: Schema.Attribute.Component<
+      'elements.landing-solution-item',
+      true
+    >;
+  };
+}
+
 export interface LayoutLeadersBoard extends Struct.ComponentSchema {
   collectionName: 'components_layout_leaders_boards';
   info: {
@@ -5986,6 +6050,7 @@ declare module '@strapi/strapi' {
       'elements.feature': ElementsFeature;
       'elements.industry-expertise-card': ElementsIndustryExpertiseCard;
       'elements.industry-showcase-item': ElementsIndustryShowcaseItem;
+      'elements.landing-solution-item': ElementsLandingSolutionItem;
       'elements.link': ElementsLink;
       'elements.link-basic': ElementsLinkBasic;
       'elements.marketing-stat-item': ElementsMarketingStatItem;
@@ -6082,6 +6147,7 @@ declare module '@strapi/strapi' {
       'layout.job-openings-section': LayoutJobOpeningsSection;
       'layout.landing-footer': LayoutLandingFooter;
       'layout.landing-hero-section': LayoutLandingHeroSection;
+      'layout.landing-solutions-section': LayoutLandingSolutionsSection;
       'layout.leaders-board': LayoutLeadersBoard;
       'layout.legal-document': LayoutLegalDocument;
       'layout.marketing-results-section': LayoutMarketingResultsSection;

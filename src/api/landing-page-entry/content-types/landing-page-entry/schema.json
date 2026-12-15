@@ -32,7 +32,8 @@
     "blocks": {
       "type": "dynamiczone",
       "components": [
-        "layout.landing-hero-section"
+        "layout.landing-hero-section",
+        "layout.landing-solutions-section"
       ]
     },
     "seo": {
