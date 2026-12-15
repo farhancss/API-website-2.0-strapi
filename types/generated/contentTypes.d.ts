@@ -954,7 +954,6 @@ export interface ApiLandingPageEntryLandingPageEntry
         'layout.landing-hero-section',
         'layout.landing-solutions-section',
         'layout.landing-about-section',
-        'layout.landing-about-section',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;

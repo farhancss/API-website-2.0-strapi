@@ -3662,13 +3662,12 @@ export interface LayoutJobOpeningsSection extends Struct.ComponentSchema {
 export interface LayoutLandingAboutSection extends Struct.ComponentSchema {
   collectionName: 'components_layout_landing_about_sections';
   info: {
-    description: 'Custom-software about fold: eyebrow, lead/body headline, stat cards, and capability stripe.';
+    description: 'Custom-software about fold: eyebrow, headline, stat cards, and capability stripe.';
     displayName: 'Landing About Section';
   };
   attributes: {
-    body: Schema.Attribute.Blocks;
     eyebrow: Schema.Attribute.Blocks;
-    lead: Schema.Attribute.Blocks;
+    heading: Schema.Attribute.Blocks;
     marginBottom: Schema.Attribute.Integer &
       Schema.Attribute.SetMinMax<
         {

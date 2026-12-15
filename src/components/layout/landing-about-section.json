@@ -2,19 +2,16 @@
   "collectionName": "components_layout_landing_about_sections",
   "info": {
     "displayName": "Landing About Section",
-    "description": "Custom-software about fold: eyebrow, lead/body headline, stat cards, and capability stripe."
+    "description": "Custom-software about fold: eyebrow, headline, stat cards, and capability stripe."
   },
   "options": {},
   "attributes": {
     "eyebrow": {
       "type": "blocks"
     },
-    "lead": {
-      "type": "blocks"
-    },
-    "body": {
+    "heading": {
       "type": "blocks",
-      "description": "Rest of headline; bold text renders as blue accent words."
+      "description": "Headline (h2): first paragraph or first inline run is the white lead line; following paragraphs or inline runs use default/accent styling — bold text renders as blue accent words."
     },
     "stats": {
       "type": "component",
