@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_elements_landing_project_stats",
+  "info": {
+    "displayName": "Landing Project Stat",
+    "description": "Metric shown on custom-software landing project cards (value + label)."
+  },
+  "options": {},
+  "attributes": {
+    "value": {
+      "type": "string",
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

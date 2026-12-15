@@ -105,6 +105,16 @@
       "type": "boolean",
       "default": false
     },
+    "landingProjectTag": {
+      "type": "string",
+      "description": "Tag line on custom-software landing project cards (e.g. AI SEO platform · Web app)."
+    },
+    "landingProjectStats": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.landing-project-stat",
+      "max": 2
+    },
     "sharedSections": {
       "type": "relation",
       "relation": "manyToOne",

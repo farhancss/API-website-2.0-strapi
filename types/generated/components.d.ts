@@ -508,6 +508,18 @@ export interface ElementsLandingAboutStat extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsLandingProjectStat extends Struct.ComponentSchema {
+  collectionName: 'components_elements_landing_project_stats';
+  info: {
+    description: 'Metric shown on custom-software landing project cards (value + label).';
+    displayName: 'Landing Project Stat';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    value: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface ElementsLandingSolutionItem extends Struct.ComponentSchema {
   collectionName: 'components_elements_landing_solution_items';
   info: {
@@ -3789,6 +3801,54 @@ export interface LayoutLandingHeroSection extends Struct.ComponentSchema {
   };
 }
 
+export interface LayoutLandingProjectsSection extends Struct.ComponentSchema {
+  collectionName: 'components_layout_landing_projects_sections';
+  info: {
+    description: 'Custom-software stacked case-study cards; entries are relations to Case Study.';
+    displayName: 'Landing Projects Section';
+  };
+  attributes: {
+    caseStudies: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::case-study.case-study'
+    >;
+    cta: Schema.Attribute.Component<'elements.link-basic', false>;
+    description: Schema.Attribute.Blocks;
+    eyebrow: Schema.Attribute.Blocks;
+    heading: Schema.Attribute.Blocks;
+    marginBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    marginTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    viewCaseStudyLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'View Case Study'>;
+  };
+}
+
 export interface LayoutLandingSolutionsSection extends Struct.ComponentSchema {
   collectionName: 'components_layout_landing_solutions_sections';
   info: {
@@ -6120,6 +6180,7 @@ declare module '@strapi/strapi' {
       'elements.industry-expertise-card': ElementsIndustryExpertiseCard;
       'elements.industry-showcase-item': ElementsIndustryShowcaseItem;
       'elements.landing-about-stat': ElementsLandingAboutStat;
+      'elements.landing-project-stat': ElementsLandingProjectStat;
       'elements.landing-solution-item': ElementsLandingSolutionItem;
       'elements.link': ElementsLink;
       'elements.link-basic': ElementsLinkBasic;
@@ -6218,6 +6279,7 @@ declare module '@strapi/strapi' {
       'layout.landing-about-section': LayoutLandingAboutSection;
       'layout.landing-footer': LayoutLandingFooter;
       'layout.landing-hero-section': LayoutLandingHeroSection;
+      'layout.landing-projects-section': LayoutLandingProjectsSection;
       'layout.landing-solutions-section': LayoutLandingSolutionsSection;
       'layout.leaders-board': LayoutLeadersBoard;
       'layout.legal-document': LayoutLegalDocument;

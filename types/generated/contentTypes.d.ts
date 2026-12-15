@@ -533,6 +533,17 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
     description: Schema.Attribute.Blocks;
     featured: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     gallery: Schema.Attribute.Media<'images', true>;
+    landingProjectStats: Schema.Attribute.Component<
+      'elements.landing-project-stat',
+      true
+    > &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 2;
+        },
+        number
+      >;
+    landingProjectTag: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -954,6 +965,7 @@ export interface ApiLandingPageEntryLandingPageEntry
         'layout.landing-hero-section',
         'layout.landing-solutions-section',
         'layout.landing-about-section',
+        'layout.landing-projects-section',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;

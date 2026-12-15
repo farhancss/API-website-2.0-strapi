@@ -34,7 +34,8 @@
       "components": [
         "layout.landing-hero-section",
         "layout.landing-solutions-section",
-        "layout.landing-about-section"
+        "layout.landing-about-section",
+        "layout.landing-projects-section"
       ]
     },
     "seo": {
