@@ -3,7 +3,7 @@
   "collectionName": "landing_pages",
   "info": {
     "singularName": "landing-page",
-    "pluralName": "landing-pages",
+    "pluralName": "landing-page-single",
     "displayName": "Landing Page",
     "description": ""
   },

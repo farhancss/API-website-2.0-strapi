@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_elements_rating_badges",
+  "info": {
+    "displayName": "Rating Badge",
+    "description": "Review-platform rating pill: logo, score, star count and a link to the profile."
+  },
+  "options": {},
+  "attributes": {
+    "platform": {
+      "type": "string"
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "rating": {
+      "type": "decimal",
+      "min": 0,
+      "max": 5
+    },
+    "reviewCount": {
+      "type": "integer",
+      "min": 0
+    },
+    "url": {
+      "type": "string"
+    }
+  }
+}

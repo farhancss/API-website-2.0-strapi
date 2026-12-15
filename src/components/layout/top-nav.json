@@ -2,7 +2,7 @@
   "collectionName": "components_layout_top_navs",
   "info": {
     "displayName": "Top Nav",
-    "description": "Site header with logo, navigation items (including mega menus), and primary CTA."
+    "description": "Site header with logo, navigation items (including mega menus), an optional phone line, and primary CTA."
   },
   "options": {},
   "attributes": {
@@ -23,6 +23,13 @@
       "type": "component",
       "repeatable": true,
       "component": "layout.nav-item"
+    },
+    "phoneLabel": {
+      "type": "string",
+      "default": "Have questions?"
+    },
+    "phone": {
+      "type": "string"
     },
     "cta": {
       "type": "component",
