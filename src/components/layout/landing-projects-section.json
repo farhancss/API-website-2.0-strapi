@@ -1,0 +1,51 @@
+{
+  "collectionName": "components_layout_landing_projects_sections",
+  "info": {
+    "displayName": "Landing Projects Section",
+    "description": "Custom-software stacked case-study cards; entries are relations to Case Study."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "blocks"
+    },
+    "heading": {
+      "type": "blocks",
+      "description": "Section headline; bold text renders with blue accent."
+    },
+    "description": {
+      "type": "blocks",
+      "description": "Supporting copy below the section headline (formerly subheading)."
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.link-basic"
+    },
+    "viewCaseStudyLabel": {
+      "type": "string",
+      "default": "View Case Study"
+    },
+    "caseStudies": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::case-study.case-study"
+    },
+    "paddingTop": {
+      "type": "integer",
+      "min": 0
+    },
+    "paddingBottom": {
+      "type": "integer",
+      "min": 0
+    },
+    "marginTop": {
+      "type": "integer",
+      "min": 0
+    },
+    "marginBottom": {
+      "type": "integer",
+      "min": 0
+    }
+  }
+}
