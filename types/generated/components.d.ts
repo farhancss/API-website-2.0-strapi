@@ -481,6 +481,33 @@ export interface ElementsIndustryShowcaseItem extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsLandingAboutStat extends Struct.ComponentSchema {
+  collectionName: 'components_elements_landing_about_stats';
+  info: {
+    description: 'One stat card on the custom-software about section.';
+    displayName: 'Landing About Stat';
+  };
+  attributes: {
+    decimals: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 2;
+          min: 0;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<0>;
+    icon: Schema.Attribute.Enumeration<
+      ['smile', 'rocket', 'calendar', 'star']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'smile'>;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    suffix: Schema.Attribute.String;
+    value: Schema.Attribute.Decimal & Schema.Attribute.Required;
+  };
+}
+
 export interface ElementsLandingSolutionItem extends Struct.ComponentSchema {
   collectionName: 'components_elements_landing_solution_items';
   info: {
@@ -3632,6 +3659,49 @@ export interface LayoutJobOpeningsSection extends Struct.ComponentSchema {
   };
 }
 
+export interface LayoutLandingAboutSection extends Struct.ComponentSchema {
+  collectionName: 'components_layout_landing_about_sections';
+  info: {
+    description: 'Custom-software about fold: eyebrow, lead/body headline, stat cards, and capability stripe.';
+    displayName: 'Landing About Section';
+  };
+  attributes: {
+    body: Schema.Attribute.Blocks;
+    eyebrow: Schema.Attribute.Blocks;
+    lead: Schema.Attribute.Blocks;
+    marginBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    marginTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    stats: Schema.Attribute.Component<'elements.landing-about-stat', true>;
+    stripeItems: Schema.Attribute.Component<'shared.tag', true>;
+  };
+}
+
 export interface LayoutLandingFooter extends Struct.ComponentSchema {
   collectionName: 'components_layout_landing_footers';
   info: {
@@ -6050,6 +6120,7 @@ declare module '@strapi/strapi' {
       'elements.feature': ElementsFeature;
       'elements.industry-expertise-card': ElementsIndustryExpertiseCard;
       'elements.industry-showcase-item': ElementsIndustryShowcaseItem;
+      'elements.landing-about-stat': ElementsLandingAboutStat;
       'elements.landing-solution-item': ElementsLandingSolutionItem;
       'elements.link': ElementsLink;
       'elements.link-basic': ElementsLinkBasic;
@@ -6145,6 +6216,7 @@ declare module '@strapi/strapi' {
       'layout.industry-expertise-section': LayoutIndustryExpertiseSection;
       'layout.industry-item': LayoutIndustryItem;
       'layout.job-openings-section': LayoutJobOpeningsSection;
+      'layout.landing-about-section': LayoutLandingAboutSection;
       'layout.landing-footer': LayoutLandingFooter;
       'layout.landing-hero-section': LayoutLandingHeroSection;
       'layout.landing-solutions-section': LayoutLandingSolutionsSection;

@@ -1,0 +1,46 @@
+{
+  "collectionName": "components_layout_landing_about_sections",
+  "info": {
+    "displayName": "Landing About Section",
+    "description": "Custom-software about fold: eyebrow, lead/body headline, stat cards, and capability stripe."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "blocks"
+    },
+    "lead": {
+      "type": "blocks"
+    },
+    "body": {
+      "type": "blocks",
+      "description": "Rest of headline; bold text renders as blue accent words."
+    },
+    "stats": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.landing-about-stat"
+    },
+    "stripeItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.tag"
+    },
+    "paddingTop": {
+      "type": "integer",
+      "min": 0
+    },
+    "paddingBottom": {
+      "type": "integer",
+      "min": 0
+    },
+    "marginTop": {
+      "type": "integer",
+      "min": 0
+    },
+    "marginBottom": {
+      "type": "integer",
+      "min": 0
+    }
+  }
+}
