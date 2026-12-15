@@ -2,17 +2,22 @@
   "collectionName": "components_layout_landing_hero_sections",
   "info": {
     "displayName": "Landing Hero Section",
-    "description": "Landing hero: kicker, rating badges, email capture form, rotating work images, oversized title with award badges, and a client logo marquee."
+    "description": "Landing hero: kicker, Clutch and GoodFirms widgets, email capture form, rotating work images, oversized title with award badges, and a client logo marquee."
   },
   "options": {},
   "attributes": {
     "kicker": {
       "type": "blocks"
     },
-    "ratings": {
-      "type": "component",
-      "repeatable": true,
-      "component": "elements.rating-badge"
+    "clutchWidget": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::clutch-widget.clutch-widget"
+    },
+    "goodfirmsWidget": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::goodfirms-widget.goodfirms-widget"
     },
     "emailPlaceholder": {
       "type": "string",

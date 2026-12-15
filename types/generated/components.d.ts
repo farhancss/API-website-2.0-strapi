@@ -3646,7 +3646,7 @@ export interface LayoutLandingFooter extends Struct.ComponentSchema {
 export interface LayoutLandingHeroSection extends Struct.ComponentSchema {
   collectionName: 'components_layout_landing_hero_sections';
   info: {
-    description: 'Landing hero: kicker, rating badges, email capture form, rotating work images, oversized title with award badges, and a client logo marquee.';
+    description: 'Landing hero: kicker, Clutch and GoodFirms widgets, email capture form, rotating work images, oversized title with award badges, and a client logo marquee.';
     displayName: 'Landing Hero Section';
   };
   attributes: {
@@ -3654,11 +3654,19 @@ export interface LayoutLandingHeroSection extends Struct.ComponentSchema {
     clientLogos: Schema.Attribute.Media<'images', true>;
     clientsHeading: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Trusted by growing companies and established brands'>;
+    clutchWidget: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::clutch-widget.clutch-widget'
+    >;
     cta: Schema.Attribute.Component<'elements.link-basic', false>;
     ctaLabelMobile: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Book a call'>;
     emailPlaceholder: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Enter your work email'>;
+    goodfirmsWidget: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::goodfirms-widget.goodfirms-widget'
+    >;
     kicker: Schema.Attribute.Blocks;
     marginBottom: Schema.Attribute.Integer &
       Schema.Attribute.SetMinMax<
@@ -3689,7 +3697,6 @@ export interface LayoutLandingHeroSection extends Struct.ComponentSchema {
         },
         number
       >;
-    ratings: Schema.Attribute.Component<'elements.rating-badge', true>;
     rotatingImages: Schema.Attribute.Media<'images', true>;
     tagline: Schema.Attribute.Blocks;
     title: Schema.Attribute.Blocks;
