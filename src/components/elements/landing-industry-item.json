@@ -7,7 +7,7 @@
   "options": {},
   "attributes": {
     "name": {
-      "type": "string",
+      "type": "blocks",
       "required": true
     },
     "image": {
@@ -16,7 +16,7 @@
       "allowedTypes": ["images"]
     },
     "description": {
-      "type": "text"
+      "type": "blocks"
     },
     "tags": {
       "type": "component",
