@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_elements_landing_awards_tabs",
+  "info": {
+    "displayName": "Landing Awards Tab",
+    "description": "One tab panel on the custom-software awards section."
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "blocks",
+      "required": true
+    },
+    "panelId": {
+      "type": "enumeration",
+      "enum": ["awards", "partners"],
+      "required": true,
+      "default": "awards"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.landing-award-item"
+    }
+  }
+}

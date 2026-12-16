@@ -508,6 +508,36 @@ export interface ElementsLandingAboutStat extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsLandingAwardItem extends Struct.ComponentSchema {
+  collectionName: 'components_elements_landing_award_items';
+  info: {
+    description: 'One badge card on the custom-software awards section.';
+    displayName: 'Landing Award Item';
+  };
+  attributes: {
+    image: Schema.Attribute.Media<'images'>;
+    imageBlendMultiply: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    subtitle: Schema.Attribute.Blocks;
+    title: Schema.Attribute.Blocks & Schema.Attribute.Required;
+  };
+}
+
+export interface ElementsLandingAwardsTab extends Struct.ComponentSchema {
+  collectionName: 'components_elements_landing_awards_tabs';
+  info: {
+    description: 'One tab panel on the custom-software awards section.';
+    displayName: 'Landing Awards Tab';
+  };
+  attributes: {
+    items: Schema.Attribute.Component<'elements.landing-award-item', true>;
+    label: Schema.Attribute.Blocks & Schema.Attribute.Required;
+    panelId: Schema.Attribute.Enumeration<['awards', 'partners']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'awards'>;
+  };
+}
+
 export interface ElementsLandingIndustryItem extends Struct.ComponentSchema {
   collectionName: 'components_elements_landing_industry_items';
   info: {
@@ -3743,6 +3773,48 @@ export interface LayoutLandingAboutSection extends Struct.ComponentSchema {
   };
 }
 
+export interface LayoutLandingAwardsSection extends Struct.ComponentSchema {
+  collectionName: 'components_layout_landing_awards_sections';
+  info: {
+    description: 'Custom-software awards and partners tabs (light band).';
+    displayName: 'Landing Awards Section';
+  };
+  attributes: {
+    cta: Schema.Attribute.Component<'elements.link-basic', false>;
+    eyebrow: Schema.Attribute.Blocks;
+    heading: Schema.Attribute.Blocks;
+    marginBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    marginTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    tabs: Schema.Attribute.Component<'elements.landing-awards-tab', true>;
+  };
+}
+
 export interface LayoutLandingFooter extends Struct.ComponentSchema {
   collectionName: 'components_layout_landing_footers';
   info: {
@@ -6352,6 +6424,8 @@ declare module '@strapi/strapi' {
       'elements.industry-expertise-card': ElementsIndustryExpertiseCard;
       'elements.industry-showcase-item': ElementsIndustryShowcaseItem;
       'elements.landing-about-stat': ElementsLandingAboutStat;
+      'elements.landing-award-item': ElementsLandingAwardItem;
+      'elements.landing-awards-tab': ElementsLandingAwardsTab;
       'elements.landing-industry-item': ElementsLandingIndustryItem;
       'elements.landing-project-stat': ElementsLandingProjectStat;
       'elements.landing-solution-item': ElementsLandingSolutionItem;
@@ -6451,6 +6525,7 @@ declare module '@strapi/strapi' {
       'layout.industry-item': LayoutIndustryItem;
       'layout.job-openings-section': LayoutJobOpeningsSection;
       'layout.landing-about-section': LayoutLandingAboutSection;
+      'layout.landing-awards-section': LayoutLandingAwardsSection;
       'layout.landing-footer': LayoutLandingFooter;
       'layout.landing-hero-section': LayoutLandingHeroSection;
       'layout.landing-industries-section': LayoutLandingIndustriesSection;

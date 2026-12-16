@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_elements_landing_award_items",
+  "info": {
+    "displayName": "Landing Award Item",
+    "description": "One badge card on the custom-software awards section."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "blocks",
+      "required": true
+    },
+    "subtitle": {
+      "type": "blocks",
+      "description": "Region, year, or compliance detail line."
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "imageBlendMultiply": {
+      "type": "boolean",
+      "default": false,
+      "description": "Applies mix-blend-mode multiply on light badge artwork."
+    }
+  }
+}

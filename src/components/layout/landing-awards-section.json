@@ -1,0 +1,42 @@
+{
+  "collectionName": "components_layout_landing_awards_sections",
+  "info": {
+    "displayName": "Landing Awards Section",
+    "description": "Custom-software awards and partners tabs (light band)."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "blocks"
+    },
+    "heading": {
+      "type": "blocks"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.link-basic"
+    },
+    "tabs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.landing-awards-tab"
+    },
+    "paddingTop": {
+      "type": "integer",
+      "min": 0
+    },
+    "paddingBottom": {
+      "type": "integer",
+      "min": 0
+    },
+    "marginTop": {
+      "type": "integer",
+      "min": 0
+    },
+    "marginBottom": {
+      "type": "integer",
+      "min": 0
+    }
+  }
+}
