@@ -46,6 +46,16 @@
       "type": "media",
       "multiple": false,
       "allowedTypes": ["images", "files"]
+    },
+    "review": {
+      "type": "blocks",
+      "description": "Review quote on landing cards; bold text renders as highlighted accent."
+    },
+    "caseStudy": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::case-study.case-study",
+      "description": "Case study for card visual (thumbnail), metrics (landing project stats), and View case study link."
     }
   }
 }

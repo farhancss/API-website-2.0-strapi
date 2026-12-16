@@ -3849,6 +3849,58 @@ export interface LayoutLandingProjectsSection extends Struct.ComponentSchema {
   };
 }
 
+export interface LayoutLandingReviewsSection extends Struct.ComponentSchema {
+  collectionName: 'components_layout_landing_reviews_sections';
+  info: {
+    description: 'Custom-software Clutch reviews fold: header, rating summary, and review cards from Clutch Review entries.';
+    displayName: 'Landing Reviews Section';
+  };
+  attributes: {
+    eyebrow: Schema.Attribute.Blocks;
+    heading: Schema.Attribute.Blocks;
+    marginBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    marginTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    reviews: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::clutch-review.clutch-review'
+    >;
+    summaryCaption: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Average from 95 Clutch reviews'>;
+    summaryWidget: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::clutch-rating-summary.clutch-rating-summary'
+    >;
+    viewCaseStudyLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'View case study'>;
+  };
+}
+
 export interface LayoutLandingSolutionsSection extends Struct.ComponentSchema {
   collectionName: 'components_layout_landing_solutions_sections';
   info: {
@@ -6280,6 +6332,7 @@ declare module '@strapi/strapi' {
       'layout.landing-footer': LayoutLandingFooter;
       'layout.landing-hero-section': LayoutLandingHeroSection;
       'layout.landing-projects-section': LayoutLandingProjectsSection;
+      'layout.landing-reviews-section': LayoutLandingReviewsSection;
       'layout.landing-solutions-section': LayoutLandingSolutionsSection;
       'layout.leaders-board': LayoutLeadersBoard;
       'layout.legal-document': LayoutLegalDocument;

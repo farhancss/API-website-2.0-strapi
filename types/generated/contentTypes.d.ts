@@ -653,6 +653,10 @@ export interface ApiClutchReviewClutchReview
     draftAndPublish: true;
   };
   attributes: {
+    caseStudy: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::case-study.case-study'
+    >;
     companyName: Schema.Attribute.String & Schema.Attribute.Required;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -674,6 +678,7 @@ export interface ApiClutchReviewClutchReview
         },
         number
       >;
+    review: Schema.Attribute.Blocks;
     reviewerAvatar: Schema.Attribute.Media<'images' | 'files'>;
     reviewerName: Schema.Attribute.String & Schema.Attribute.Required;
     reviewerTitle: Schema.Attribute.String & Schema.Attribute.Required;
@@ -966,6 +971,7 @@ export interface ApiLandingPageEntryLandingPageEntry
         'layout.landing-solutions-section',
         'layout.landing-about-section',
         'layout.landing-projects-section',
+        'layout.landing-reviews-section',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;

@@ -1,0 +1,51 @@
+{
+  "collectionName": "components_layout_landing_reviews_sections",
+  "info": {
+    "displayName": "Landing Reviews Section",
+    "description": "Custom-software Clutch reviews fold: header, rating summary, and review cards from Clutch Review entries."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "blocks"
+    },
+    "heading": {
+      "type": "blocks",
+      "description": "Section headline; bold text renders with blue accent."
+    },
+    "summaryWidget": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::clutch-rating-summary.clutch-rating-summary"
+    },
+    "summaryCaption": {
+      "type": "string",
+      "default": "Average from 95 Clutch reviews"
+    },
+    "reviews": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::clutch-review.clutch-review"
+    },
+    "viewCaseStudyLabel": {
+      "type": "string",
+      "default": "View case study"
+    },
+    "paddingTop": {
+      "type": "integer",
+      "min": 0
+    },
+    "paddingBottom": {
+      "type": "integer",
+      "min": 0
+    },
+    "marginTop": {
+      "type": "integer",
+      "min": 0
+    },
+    "marginBottom": {
+      "type": "integer",
+      "min": 0
+    }
+  }
+}
