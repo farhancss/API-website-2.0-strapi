@@ -508,6 +508,20 @@ export interface ElementsLandingAboutStat extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsLandingIndustryItem extends Struct.ComponentSchema {
+  collectionName: 'components_elements_landing_industry_items';
+  info: {
+    description: 'One accordion panel on the custom-software industries section.';
+    displayName: 'Landing Industry Item';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    image: Schema.Attribute.Media<'images'>;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    tags: Schema.Attribute.Component<'shared.tag', true>;
+  };
+}
+
 export interface ElementsLandingProjectStat extends Struct.ComponentSchema {
   collectionName: 'components_elements_landing_project_stats';
   info: {
@@ -3801,6 +3815,52 @@ export interface LayoutLandingHeroSection extends Struct.ComponentSchema {
   };
 }
 
+export interface LayoutLandingIndustriesSection extends Struct.ComponentSchema {
+  collectionName: 'components_layout_landing_industries_sections';
+  info: {
+    description: 'Custom-software industries accordion (dark band).';
+    displayName: 'Landing Industries Section';
+  };
+  attributes: {
+    cta: Schema.Attribute.Component<'elements.link-basic', false>;
+    description: Schema.Attribute.Blocks;
+    eyebrow: Schema.Attribute.Blocks;
+    heading: Schema.Attribute.Blocks;
+    industries: Schema.Attribute.Component<
+      'elements.landing-industry-item',
+      true
+    >;
+    marginBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    marginTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+  };
+}
+
 export interface LayoutLandingProjectsSection extends Struct.ComponentSchema {
   collectionName: 'components_layout_landing_projects_sections';
   info: {
@@ -6233,6 +6293,7 @@ declare module '@strapi/strapi' {
       'elements.industry-expertise-card': ElementsIndustryExpertiseCard;
       'elements.industry-showcase-item': ElementsIndustryShowcaseItem;
       'elements.landing-about-stat': ElementsLandingAboutStat;
+      'elements.landing-industry-item': ElementsLandingIndustryItem;
       'elements.landing-project-stat': ElementsLandingProjectStat;
       'elements.landing-solution-item': ElementsLandingSolutionItem;
       'elements.link': ElementsLink;
@@ -6332,6 +6393,7 @@ declare module '@strapi/strapi' {
       'layout.landing-about-section': LayoutLandingAboutSection;
       'layout.landing-footer': LayoutLandingFooter;
       'layout.landing-hero-section': LayoutLandingHeroSection;
+      'layout.landing-industries-section': LayoutLandingIndustriesSection;
       'layout.landing-projects-section': LayoutLandingProjectsSection;
       'layout.landing-reviews-section': LayoutLandingReviewsSection;
       'layout.landing-solutions-section': LayoutLandingSolutionsSection;
