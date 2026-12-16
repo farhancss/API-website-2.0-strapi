@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_elements_landing_faq_items",
+  "info": {
+    "displayName": "Landing FAQ Item",
+    "description": "One accordion row on the custom-software FAQ section."
+  },
+  "options": {},
+  "attributes": {
+    "question": {
+      "type": "blocks",
+      "required": true
+    },
+    "answer": {
+      "type": "blocks",
+      "required": true
+    }
+  }
+}

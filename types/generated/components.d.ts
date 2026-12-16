@@ -538,6 +538,18 @@ export interface ElementsLandingAwardsTab extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsLandingFaqItem extends Struct.ComponentSchema {
+  collectionName: 'components_elements_landing_faq_items';
+  info: {
+    description: 'One accordion row on the custom-software FAQ section.';
+    displayName: 'Landing FAQ Item';
+  };
+  attributes: {
+    answer: Schema.Attribute.Blocks & Schema.Attribute.Required;
+    question: Schema.Attribute.Blocks & Schema.Attribute.Required;
+  };
+}
+
 export interface ElementsLandingIndustryItem extends Struct.ComponentSchema {
   collectionName: 'components_elements_landing_industry_items';
   info: {
@@ -574,6 +586,18 @@ export interface ElementsLandingProjectStat extends Struct.ComponentSchema {
   attributes: {
     label: Schema.Attribute.String & Schema.Attribute.Required;
     value: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ElementsLandingQualityItem extends Struct.ComponentSchema {
+  collectionName: 'components_elements_landing_quality_items';
+  info: {
+    description: 'One card in the custom-software quality engineering marquee.';
+    displayName: 'Landing Quality Item';
+  };
+  attributes: {
+    icon: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+    title: Schema.Attribute.Blocks & Schema.Attribute.Required;
   };
 }
 
@@ -3828,6 +3852,50 @@ export interface LayoutLandingAwardsSection extends Struct.ComponentSchema {
   };
 }
 
+export interface LayoutLandingFaqSection extends Struct.ComponentSchema {
+  collectionName: 'components_layout_landing_faq_sections';
+  info: {
+    description: 'Custom-software FAQ accordion with sticky office image (light band).';
+    displayName: 'Landing FAQ Section';
+  };
+  attributes: {
+    eyebrow: Schema.Attribute.Blocks;
+    footerCta: Schema.Attribute.Component<'elements.link-basic', false>;
+    footerLead: Schema.Attribute.Blocks;
+    heading: Schema.Attribute.Blocks;
+    image: Schema.Attribute.Media<'images'>;
+    items: Schema.Attribute.Component<'elements.landing-faq-item', true>;
+    marginBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    marginTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+  };
+}
+
 export interface LayoutLandingFooter extends Struct.ComponentSchema {
   collectionName: 'components_layout_landing_footers';
   info: {
@@ -4049,6 +4117,48 @@ export interface LayoutLandingProjectsSection extends Struct.ComponentSchema {
       >;
     viewCaseStudyLabel: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'View Case Study'>;
+  };
+}
+
+export interface LayoutLandingQualitySection extends Struct.ComponentSchema {
+  collectionName: 'components_layout_landing_quality_sections';
+  info: {
+    description: 'Custom-software quality engineering marquee (dark band after process).';
+    displayName: 'Landing Quality Section';
+  };
+  attributes: {
+    cta: Schema.Attribute.Component<'elements.link-basic', false>;
+    eyebrow: Schema.Attribute.Blocks;
+    heading: Schema.Attribute.Blocks;
+    items: Schema.Attribute.Component<'elements.landing-quality-item', true>;
+    marginBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    marginTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
   };
 }
 
@@ -6481,9 +6591,11 @@ declare module '@strapi/strapi' {
       'elements.landing-about-stat': ElementsLandingAboutStat;
       'elements.landing-award-item': ElementsLandingAwardItem;
       'elements.landing-awards-tab': ElementsLandingAwardsTab;
+      'elements.landing-faq-item': ElementsLandingFaqItem;
       'elements.landing-industry-item': ElementsLandingIndustryItem;
       'elements.landing-process-step': ElementsLandingProcessStep;
       'elements.landing-project-stat': ElementsLandingProjectStat;
+      'elements.landing-quality-item': ElementsLandingQualityItem;
       'elements.landing-solution-item': ElementsLandingSolutionItem;
       'elements.landing-tech-tab': ElementsLandingTechTab;
       'elements.link': ElementsLink;
@@ -6582,11 +6694,13 @@ declare module '@strapi/strapi' {
       'layout.job-openings-section': LayoutJobOpeningsSection;
       'layout.landing-about-section': LayoutLandingAboutSection;
       'layout.landing-awards-section': LayoutLandingAwardsSection;
+      'layout.landing-faq-section': LayoutLandingFaqSection;
       'layout.landing-footer': LayoutLandingFooter;
       'layout.landing-hero-section': LayoutLandingHeroSection;
       'layout.landing-industries-section': LayoutLandingIndustriesSection;
       'layout.landing-process-section': LayoutLandingProcessSection;
       'layout.landing-projects-section': LayoutLandingProjectsSection;
+      'layout.landing-quality-section': LayoutLandingQualitySection;
       'layout.landing-reviews-section': LayoutLandingReviewsSection;
       'layout.landing-solutions-section': LayoutLandingSolutionsSection;
       'layout.landing-tech-stack-section': LayoutLandingTechStackSection;
