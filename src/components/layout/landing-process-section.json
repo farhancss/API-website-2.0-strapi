@@ -1,0 +1,42 @@
+{
+  "collectionName": "components_layout_landing_process_sections",
+  "info": {
+    "displayName": "Landing Process Section",
+    "description": "Custom-software five-step process staircase (dark band)."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "blocks"
+    },
+    "heading": {
+      "type": "blocks"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.link-basic"
+    },
+    "steps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.landing-process-step"
+    },
+    "paddingTop": {
+      "type": "integer",
+      "min": 0
+    },
+    "paddingBottom": {
+      "type": "integer",
+      "min": 0
+    },
+    "marginTop": {
+      "type": "integer",
+      "min": 0
+    },
+    "marginBottom": {
+      "type": "integer",
+      "min": 0
+    }
+  }
+}
