@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_elements_landing_process_steps",
+  "info": {
+    "displayName": "Landing Process Step",
+    "description": "One step on the custom-software process staircase."
+  },
+  "options": {},
+  "attributes": {
+    "stepNumber": {
+      "type": "string",
+      "required": true,
+      "description": "Display label, e.g. 01–05."
+    },
+    "when": {
+      "type": "blocks"
+    },
+    "title": {
+      "type": "blocks",
+      "required": true
+    },
+    "description": {
+      "type": "blocks"
+    },
+    "outcome": {
+      "type": "blocks",
+      "description": "Deliverable pill text."
+    }
+  }
+}
