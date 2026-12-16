@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_elements_landing_quality_items",
+  "info": {
+    "displayName": "Landing Quality Item",
+    "description": "One card in the custom-software quality engineering marquee."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "blocks",
+      "required": true,
+      "description": "Card title; use a line break in the editor for two-line titles."
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images"]
+    }
+  }
+}
