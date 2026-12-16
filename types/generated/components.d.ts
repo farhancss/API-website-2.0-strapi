@@ -3856,6 +3856,7 @@ export interface LayoutLandingReviewsSection extends Struct.ComponentSchema {
     displayName: 'Landing Reviews Section';
   };
   attributes: {
+    clutchImage: Schema.Attribute.Media<'images'>;
     eyebrow: Schema.Attribute.Blocks;
     heading: Schema.Attribute.Blocks;
     marginBottom: Schema.Attribute.Integer &

@@ -27,6 +27,12 @@
       "relation": "manyToMany",
       "target": "api::clutch-review.clutch-review"
     },
+    "clutchImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "Image of the Clutch logo."
+    },
     "viewCaseStudyLabel": {
       "type": "string",
       "default": "View case study"
