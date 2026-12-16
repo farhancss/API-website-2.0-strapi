@@ -1,7 +1,6 @@
 'use strict';
 const bootstrap = require("./bootstrap");
 const { validateFooterPhone } = require('./api/global/validate-footer-phone');
-const { validateLinkHrefFields } = require('./utils/validate-link-basic-href');
 
 module.exports = {
   /**
@@ -17,8 +16,6 @@ module.exports = {
       }
 
       const data = context.params.data;
-
-      validateLinkHrefFields(data);
 
       if (context.uid === 'api::global.global') {
         validateFooterPhone(data);

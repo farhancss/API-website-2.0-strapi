@@ -1,5 +1,4 @@
 const { validateFooterPhone } = require('../api/global/validate-footer-phone');
-const { validateLinkHrefFields } = require('../utils/validate-link-basic-href');
 
 module.exports = () => {
   return async (ctx, next) => {
@@ -10,8 +9,6 @@ module.exports = () => {
 
     if (isWrite && isAdminContent) {
       const data = body?.data ?? body;
-
-      validateLinkHrefFields(data);
 
       if (url.includes('api::global.global')) {
         validateFooterPhone(data);
