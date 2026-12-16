@@ -42,7 +42,8 @@
         "layout.landing-awards-section",
         "layout.landing-process-section",
         "layout.landing-quality-section",
-        "layout.landing-faq-section"
+        "layout.landing-faq-section",
+        "layout.landing-contact-section"
       ]
     },
     "seo": {

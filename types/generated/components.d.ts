@@ -3852,6 +3852,52 @@ export interface LayoutLandingAwardsSection extends Struct.ComponentSchema {
   };
 }
 
+export interface LayoutLandingContactSection extends Struct.ComponentSchema {
+  collectionName: 'components_layout_landing_contact_sections';
+  info: {
+    description: 'Custom-software contact band: HubSpot Meetings calendar + HubSpot product brief form.';
+    displayName: 'Landing Contact Section';
+  };
+  attributes: {
+    eyebrow: Schema.Attribute.Blocks;
+    heading: Schema.Attribute.Blocks;
+    hubspotForm: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::hub-spot-form.hub-spot-form'
+    >;
+    marginBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    marginTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    meetingsEmbedUrl: Schema.Attribute.String;
+    paddingBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    supportPhone: Schema.Attribute.Component<'elements.link-basic', false>;
+  };
+}
+
 export interface LayoutLandingFaqSection extends Struct.ComponentSchema {
   collectionName: 'components_layout_landing_faq_sections';
   info: {
@@ -6694,6 +6740,7 @@ declare module '@strapi/strapi' {
       'layout.job-openings-section': LayoutJobOpeningsSection;
       'layout.landing-about-section': LayoutLandingAboutSection;
       'layout.landing-awards-section': LayoutLandingAwardsSection;
+      'layout.landing-contact-section': LayoutLandingContactSection;
       'layout.landing-faq-section': LayoutLandingFaqSection;
       'layout.landing-footer': LayoutLandingFooter;
       'layout.landing-hero-section': LayoutLandingHeroSection;
