@@ -978,6 +978,7 @@ export interface ApiLandingPageEntryLandingPageEntry
         'layout.landing-process-section',
         'layout.landing-quality-section',
         'layout.landing-faq-section',
+        'layout.landing-contact-section',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;
