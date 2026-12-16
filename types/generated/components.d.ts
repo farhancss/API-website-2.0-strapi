@@ -555,13 +555,11 @@ export interface ElementsLandingIndustryItem extends Struct.ComponentSchema {
 export interface ElementsLandingProcessStep extends Struct.ComponentSchema {
   collectionName: 'components_elements_landing_process_steps';
   info: {
-    description: 'One step on the custom-software process staircase.';
+    description: 'One step on the custom-software process staircase (timing, title, deliverable).';
     displayName: 'Landing Process Step';
   };
   attributes: {
-    description: Schema.Attribute.Blocks;
     outcome: Schema.Attribute.Blocks;
-    stepNumber: Schema.Attribute.String & Schema.Attribute.Required;
     title: Schema.Attribute.Blocks & Schema.Attribute.Required;
     when: Schema.Attribute.Blocks;
   };
