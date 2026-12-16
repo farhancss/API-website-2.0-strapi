@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_elements_landing_industry_items",
+  "info": {
+    "displayName": "Landing Industry Item",
+    "description": "One accordion panel on the custom-software industries section."
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "description": {
+      "type": "text"
+    },
+    "tags": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.tag"
+    }
+  }
+}

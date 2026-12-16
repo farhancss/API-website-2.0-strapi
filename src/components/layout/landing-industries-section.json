@@ -1,0 +1,46 @@
+{
+  "collectionName": "components_layout_landing_industries_sections",
+  "info": {
+    "displayName": "Landing Industries Section",
+    "description": "Custom-software industries accordion (dark band)."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "blocks"
+    },
+    "heading": {
+      "type": "blocks"
+    },
+    "description": {
+      "type": "blocks",
+      "description": "Supporting copy below the headline."
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.link-basic"
+    },
+    "industries": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.landing-industry-item"
+    },
+    "paddingTop": {
+      "type": "integer",
+      "min": 0
+    },
+    "paddingBottom": {
+      "type": "integer",
+      "min": 0
+    },
+    "marginTop": {
+      "type": "integer",
+      "min": 0
+    },
+    "marginBottom": {
+      "type": "integer",
+      "min": 0
+    }
+  }
+}
