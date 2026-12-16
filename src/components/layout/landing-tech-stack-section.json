@@ -1,0 +1,45 @@
+{
+  "collectionName": "components_layout_landing_tech_stack_sections",
+  "info": {
+    "displayName": "Landing Tech Stack Section",
+    "description": "Custom-software tech stack tabs and chip panels (dark band)."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "blocks"
+    },
+    "heading": {
+      "type": "blocks"
+    },
+    "description": {
+      "type": "blocks"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.link-basic"
+    },
+    "tabs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.landing-tech-tab"
+    },
+    "paddingTop": {
+      "type": "integer",
+      "min": 0
+    },
+    "paddingBottom": {
+      "type": "integer",
+      "min": 0
+    },
+    "marginTop": {
+      "type": "integer",
+      "min": 0
+    },
+    "marginBottom": {
+      "type": "integer",
+      "min": 0
+    }
+  }
+}
