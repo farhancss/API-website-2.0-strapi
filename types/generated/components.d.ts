@@ -551,6 +551,22 @@ export interface ElementsLandingSolutionItem extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsLandingTechTab extends Struct.ComponentSchema {
+  collectionName: 'components_elements_landing_tech_tabs';
+  info: {
+    description: 'One vertical tab on the custom-software tech stack section.';
+    displayName: 'Landing Tech Tab';
+  };
+  attributes: {
+    groups: Schema.Attribute.Component<'elements.technology-group', true>;
+    tabIcon: Schema.Attribute.Enumeration<
+      ['globe', 'devices', 'smartphone', 'database', 'cloud', 'brain']
+    > &
+      Schema.Attribute.DefaultTo<'globe'>;
+    title: Schema.Attribute.Blocks & Schema.Attribute.Required;
+  };
+}
+
 export interface ElementsLink extends Struct.ComponentSchema {
   collectionName: 'components_elements_links';
   info: {
@@ -4009,6 +4025,49 @@ export interface LayoutLandingSolutionsSection extends Struct.ComponentSchema {
   };
 }
 
+export interface LayoutLandingTechStackSection extends Struct.ComponentSchema {
+  collectionName: 'components_layout_landing_tech_stack_sections';
+  info: {
+    description: 'Custom-software tech stack tabs and chip panels (dark band).';
+    displayName: 'Landing Tech Stack Section';
+  };
+  attributes: {
+    cta: Schema.Attribute.Component<'elements.link-basic', false>;
+    description: Schema.Attribute.Blocks;
+    eyebrow: Schema.Attribute.Blocks;
+    heading: Schema.Attribute.Blocks;
+    marginBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    marginTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    tabs: Schema.Attribute.Component<'elements.landing-tech-tab', true>;
+  };
+}
+
 export interface LayoutLeadersBoard extends Struct.ComponentSchema {
   collectionName: 'components_layout_leaders_boards';
   info: {
@@ -6296,6 +6355,7 @@ declare module '@strapi/strapi' {
       'elements.landing-industry-item': ElementsLandingIndustryItem;
       'elements.landing-project-stat': ElementsLandingProjectStat;
       'elements.landing-solution-item': ElementsLandingSolutionItem;
+      'elements.landing-tech-tab': ElementsLandingTechTab;
       'elements.link': ElementsLink;
       'elements.link-basic': ElementsLinkBasic;
       'elements.marketing-stat-item': ElementsMarketingStatItem;
@@ -6397,6 +6457,7 @@ declare module '@strapi/strapi' {
       'layout.landing-projects-section': LayoutLandingProjectsSection;
       'layout.landing-reviews-section': LayoutLandingReviewsSection;
       'layout.landing-solutions-section': LayoutLandingSolutionsSection;
+      'layout.landing-tech-stack-section': LayoutLandingTechStackSection;
       'layout.leaders-board': LayoutLeadersBoard;
       'layout.legal-document': LayoutLegalDocument;
       'layout.marketing-results-section': LayoutMarketingResultsSection;
