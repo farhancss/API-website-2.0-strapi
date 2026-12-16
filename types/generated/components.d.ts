@@ -515,9 +515,9 @@ export interface ElementsLandingIndustryItem extends Struct.ComponentSchema {
     displayName: 'Landing Industry Item';
   };
   attributes: {
-    description: Schema.Attribute.Text;
+    description: Schema.Attribute.Blocks;
     image: Schema.Attribute.Media<'images'>;
-    name: Schema.Attribute.String & Schema.Attribute.Required;
+    name: Schema.Attribute.Blocks & Schema.Attribute.Required;
     tags: Schema.Attribute.Component<'shared.tag', true>;
   };
 }
