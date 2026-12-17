@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_elements_landing_dge_bullets",
+  "info": {
+    "displayName": "Landing DGE Bullet",
+    "description": "Single bullet line under What we do / What you get on the DGE journey section."
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    }
+  }
+}
