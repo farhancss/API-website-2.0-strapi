@@ -538,6 +538,36 @@ export interface ElementsLandingAwardsTab extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsLandingDgeBullet extends Struct.ComponentSchema {
+  collectionName: 'components_elements_landing_dge_bullets';
+  info: {
+    description: 'Single bullet line under What we do / What you get on the DGE journey section.';
+    displayName: 'Landing DGE Bullet';
+  };
+  attributes: {
+    text: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ElementsLandingDgeStage extends Struct.ComponentSchema {
+  collectionName: 'components_elements_landing_dge_stages';
+  info: {
+    description: 'One stage in the Digital Growth Engine journey (sidebar + detail panel).';
+    displayName: 'Landing DGE Stage';
+  };
+  attributes: {
+    audienceText: Schema.Attribute.Blocks;
+    cta: Schema.Attribute.Component<'elements.link-basic', false>;
+    description: Schema.Attribute.Blocks & Schema.Attribute.Required;
+    icon: Schema.Attribute.Media<'images'>;
+    title: Schema.Attribute.Blocks & Schema.Attribute.Required;
+    whatWeDo: Schema.Attribute.Component<'elements.link-basic', true>;
+    whatWeDoHeading: Schema.Attribute.Blocks;
+    whatYouGet: Schema.Attribute.Component<'elements.link-basic', true>;
+    whatYouGetHeading: Schema.Attribute.Blocks;
+  };
+}
+
 export interface ElementsLandingFaqItem extends Struct.ComponentSchema {
   collectionName: 'components_elements_landing_faq_items';
   info: {
@@ -2841,6 +2871,47 @@ export interface LayoutDesignValueSection extends Struct.ComponentSchema {
   };
 }
 
+export interface LayoutDgeJourneySection extends Struct.ComponentSchema {
+  collectionName: 'components_layout_dge_journey_sections';
+  info: {
+    description: 'Digital Growth Engine journey \u2014 sidebar stages and detail panels (site pages).';
+    displayName: 'DGE Journey Section';
+  };
+  attributes: {
+    headerCta: Schema.Attribute.Component<'elements.link-basic', false>;
+    heading: Schema.Attribute.Blocks;
+    marginBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    marginTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    stages: Schema.Attribute.Component<'elements.landing-dge-stage', true>;
+  };
+}
+
 export interface LayoutDgeScoreSection extends Struct.ComponentSchema {
   collectionName: 'components_layout_dge_score_sections';
   info: {
@@ -3895,6 +3966,47 @@ export interface LayoutLandingContactSection extends Struct.ComponentSchema {
         number
       >;
     supportPhone: Schema.Attribute.Component<'elements.link-basic', false>;
+  };
+}
+
+export interface LayoutLandingDgeSection extends Struct.ComponentSchema {
+  collectionName: 'components_layout_landing_dge_sections';
+  info: {
+    description: 'Digital Growth Engine journey \u2014 sidebar stages and detail panels (custom-software LP).';
+    displayName: 'Landing DGE Section';
+  };
+  attributes: {
+    headerCta: Schema.Attribute.Component<'elements.link-basic', false>;
+    heading: Schema.Attribute.Blocks;
+    marginBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    marginTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingBottom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    paddingTop: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    stages: Schema.Attribute.Component<'elements.landing-dge-stage', true>;
   };
 }
 
@@ -6637,6 +6749,8 @@ declare module '@strapi/strapi' {
       'elements.landing-about-stat': ElementsLandingAboutStat;
       'elements.landing-award-item': ElementsLandingAwardItem;
       'elements.landing-awards-tab': ElementsLandingAwardsTab;
+      'elements.landing-dge-bullet': ElementsLandingDgeBullet;
+      'elements.landing-dge-stage': ElementsLandingDgeStage;
       'elements.landing-faq-item': ElementsLandingFaqItem;
       'elements.landing-industry-item': ElementsLandingIndustryItem;
       'elements.landing-process-step': ElementsLandingProcessStep;
@@ -6709,6 +6823,7 @@ declare module '@strapi/strapi' {
       'layout.design-subscription-section': LayoutDesignSubscriptionSection;
       'layout.design-technologies-section': LayoutDesignTechnologiesSection;
       'layout.design-value-section': LayoutDesignValueSection;
+      'layout.dge-journey-section': LayoutDgeJourneySection;
       'layout.dge-score-section': LayoutDgeScoreSection;
       'layout.digital-engine-section': LayoutDigitalEngineSection;
       'layout.digital-growth-framework-section': LayoutDigitalGrowthFrameworkSection;
@@ -6741,6 +6856,7 @@ declare module '@strapi/strapi' {
       'layout.landing-about-section': LayoutLandingAboutSection;
       'layout.landing-awards-section': LayoutLandingAwardsSection;
       'layout.landing-contact-section': LayoutLandingContactSection;
+      'layout.landing-dge-section': LayoutLandingDgeSection;
       'layout.landing-faq-section': LayoutLandingFaqSection;
       'layout.landing-footer': LayoutLandingFooter;
       'layout.landing-hero-section': LayoutLandingHeroSection;
