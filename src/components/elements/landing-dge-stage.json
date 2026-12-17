@@ -1,0 +1,54 @@
+{
+  "collectionName": "components_elements_landing_dge_stages",
+  "info": {
+    "displayName": "Landing DGE Stage",
+    "description": "One stage in the Digital Growth Engine journey (sidebar + detail panel)."
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "title": {
+      "type": "blocks",
+      "required": true,
+      "description": "Stage name — shown in the sidebar and as the panel heading. Use bold for accent text if needed."
+    },
+    "description": {
+      "type": "blocks",
+      "required": true
+    },
+    "audienceText": {
+      "type": "blocks",
+      "description": "Copy after “Who it's for:”"
+    },
+    "whatWeDoHeading": {
+      "type": "blocks",
+      "description": "Column heading, e.g. What we do"
+    },
+    "whatWeDo": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.link-basic",
+      "description": "Bulleted links under What we do"
+    },
+    "whatYouGetHeading": {
+      "type": "blocks",
+      "description": "Column heading, e.g. What you get"
+    },
+    "whatYouGet": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.link-basic",
+      "description": "Bulleted links under What you get"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.link-basic"
+    }
+  }
+}
