@@ -105,6 +105,14 @@
       "type": "boolean",
       "default": false
     },
+    "landingCardImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ],
+      "description": "Card/hero image for the custom-software landing (projects + reviews). Do not use thumbnailImage for that page."
+    },
     "landingProjectTag": {
       "type": "string",
       "description": "Tag line on custom-software landing project cards (e.g. AI SEO platform · Web app)."

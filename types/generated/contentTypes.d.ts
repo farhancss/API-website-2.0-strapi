@@ -533,6 +533,7 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
     description: Schema.Attribute.Blocks;
     featured: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     gallery: Schema.Attribute.Media<'images', true>;
+    landingCardImage: Schema.Attribute.Media<'images'>;
     landingProjectStats: Schema.Attribute.Component<
       'elements.landing-project-stat',
       true
