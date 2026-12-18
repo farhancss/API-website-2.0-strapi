@@ -14,6 +14,10 @@
       "type": "blocks",
       "required": true
     },
+    "description": {
+      "type": "blocks",
+      "description": "Body copy under the step title (e.g. what happens in this phase)."
+    },
     "outcome": {
       "type": "blocks",
       "description": "Deliverable pill text."
