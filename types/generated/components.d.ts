@@ -601,6 +601,7 @@ export interface ElementsLandingProcessStep extends Struct.ComponentSchema {
     displayName: 'Landing Process Step';
   };
   attributes: {
+    description: Schema.Attribute.Blocks;
     outcome: Schema.Attribute.Blocks;
     title: Schema.Attribute.Blocks & Schema.Attribute.Required;
     when: Schema.Attribute.Blocks;
