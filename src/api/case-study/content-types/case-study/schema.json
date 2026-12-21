@@ -111,7 +111,15 @@
       "allowedTypes": [
         "images"
       ],
-      "description": "Card/hero image for the custom-software landing (projects + reviews). Do not use thumbnailImage for that page."
+      "description": "Hero image for Landing Projects Section cards on the custom-software landing page. Falls back to mainImage when empty."
+    },
+    "landingReviewImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ],
+      "description": "Hero image on Landing Reviews Section review cards (linked case study). Falls back to landingCardImage, then mainImage."
     },
     "landingProjectTag": {
       "type": "string",
