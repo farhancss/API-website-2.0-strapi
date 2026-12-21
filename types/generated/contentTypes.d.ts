@@ -545,6 +545,7 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
         number
       >;
     landingProjectTag: Schema.Attribute.String;
+    landingReviewImage: Schema.Attribute.Media<'images'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
